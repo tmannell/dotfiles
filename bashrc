@@ -57,10 +57,17 @@ if [ -n "$force_color_prompt" ]; then
 fi
 
 if [ "$color_prompt" = yes ]; then
+    GREEN="\e[01;32m\]"
+    YELLOW="\e[01;33m"
+    RED="\e[01;31m"
+    ENDCOLOUR="\e[0m"
+
     # Development Server BASH colours
-    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;34m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w>\[\033[00m\] '
+    #PS1='${debian_chroot:+($debian_chroot)}\[\033[01;34m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w>\[\033[00m\] '
     # Production Server BASH colours
     #PS1='${debian_chroot:+($debian_chroot)}\[\033[01;31m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w>\[\033[00m\] '
+    #Personal computer
+    PS1='${debian_chroot:+($debian_chroot)}\033'$GREEN'\u'$ENDCOLOUR$RED'@'$ENDCOLOUR$YELLOW'\h'$ENDCOLOUR'\[\033[00m\]:\[\033'$RED'\w>'$ENDCOLOUR'\[\033[00m\] '
 else
     PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
 fi
