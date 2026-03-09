@@ -8,10 +8,15 @@ Personal configuration files for new server/machine setup.
 |---|---|
 | `bashrc` | `~/.bashrc` |
 | `screenrc` | `~/.screenrc` |
-| `vim/vimrc` | `~/.vimrc` |
-| `vim/colors/Tomorrow-Night.vim` | `~/.vim/colors/Tomorrow-Night.vim` |
+| `vim/` | `~/.vim/` (includes `vimrc` and `colors/`) |
 
 ## Install
+
+Install dependencies:
+
+```bash
+sudo apt install vim screen
+```
 
 Clone the repo:
 
@@ -19,14 +24,18 @@ Clone the repo:
 git clone https://github.com/<your-username>/.dotfiles.git ~/.dotfiles
 ```
 
-Copy the files:
+Create symlinks:
 
 ```bash
-cp ~/.dotfiles/bashrc ~/.bashrc
-cp ~/.dotfiles/screenrc ~/.screenrc
-cp ~/.dotfiles/vim/vimrc ~/.vimrc
-mkdir -p ~/.vim/colors
-cp ~/.dotfiles/vim/colors/Tomorrow-Night.vim ~/.vim/colors/
+ln -sf ~/.dotfiles/bashrc ~/.bashrc
+ln -sf ~/.dotfiles/screenrc ~/.screenrc
+ln -sf ~/.dotfiles/vim ~/.vim
+```
+
+Ensure `.bashrc` is sourced on login:
+
+```bash
+echo 'if [ -f "$HOME/.bashrc" ]; then . "$HOME/.bashrc"; fi' >> ~/.profile
 ```
 
 Reload bash:
@@ -38,5 +47,4 @@ source ~/.bashrc
 ## Notes
 
 - **bashrc** has three prompt options — production (red, default), development (blue), and personal (green/yellow). Uncomment the one you want in the `if [ "$color_prompt" = yes ]` block.
-- **vimrc** uses the Tomorrow-Night colorscheme — the `.vim` file is included in this repo.
-- Install `vim` and `screen` if not already present: `sudo apt install vim screen`
+- **vimrc** uses the Tomorrow-Night colorscheme included in `vim/colors/`.
