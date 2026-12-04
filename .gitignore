@@ -1,0 +1,8 @@
+# Editor project files
+.idea/
+
+# Written by vim into ~/.vim, which links here
+vim/.netrwhist
+
+# Project Claude Code settings (not the global config in claude/)
+/CLAUDE.md

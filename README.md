@@ -2,13 +2,16 @@
 
 Personal configuration files for new server/machine setup.
 
-## Files
+## Parts
 
-| File | Destination |
-|---|---|
-| `bashrc` | `~/.bashrc` |
-| `screenrc` | `~/.screenrc` |
-| `vim/` | `~/.vim/` (includes `vimrc` and `colors/`) |
+Each part has its own folder and README.
+
+| Folder | Installs to | Flag |
+|---|---|---|
+| [`bash/`](bash/README.md) | `~/.bashrc` | `--bash` |
+| [`screen/`](screen/README.md) | `~/.screenrc` | `--screen` |
+| [`vim/`](vim/README.md) | `~/.vim/` | `--vim` |
+| [`claude/`](claude/README.md) | `~/.claude/` (Claude Code workflow) | `--claude` |
 
 ## Install
 
@@ -21,30 +24,23 @@ sudo apt install vim screen
 Clone the repo:
 
 ```bash
-git clone https://github.com/<your-username>/.dotfiles.git ~/.dotfiles
+git clone https://github.com/<your-username>/dotfiles.git ~/.dotfiles
 ```
 
-Create symlinks:
+Run the install script:
 
 ```bash
-ln -sf ~/.dotfiles/bashrc ~/.bashrc
-ln -sf ~/.dotfiles/screenrc ~/.screenrc
-ln -sf ~/.dotfiles/vim ~/.vim
+~/.dotfiles/install.sh                 # everything
+~/.dotfiles/install.sh --vim --claude  # only some parts
 ```
 
-Ensure `.bashrc` is sourced on login:
-
-```bash
-echo 'if [ -f "$HOME/.bashrc" ]; then . "$HOME/.bashrc"; fi' >> ~/.profile
-```
+The script symlinks each file into place, so edits in the repo take effect
+straight away. Any existing file it would replace is first renamed to
+`<name>.bak.<timestamp>`; links already pointing here are left alone, so
+re-running is safe. `--help` lists the flags.
 
 Reload bash:
 
 ```bash
 source ~/.bashrc
 ```
-
-## Notes
-
-- **bashrc** has three prompt options — production (red, default), development (blue), and personal (green/yellow). Uncomment the one you want in the `if [ "$color_prompt" = yes ]` block.
-- **vimrc** uses the Tomorrow-Night colorscheme included in `vim/colors/`.
