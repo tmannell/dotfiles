@@ -24,7 +24,7 @@ sudo apt install vim screen
 Clone the repo:
 
 ```bash
-git clone https://github.com/<your-username>/dotfiles.git ~/.dotfiles
+git clone https://github.com/tmannell/dotfiles.git ~/.dotfiles
 ```
 
 Run the install script:
