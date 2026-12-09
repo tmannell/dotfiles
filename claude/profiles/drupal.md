@@ -14,7 +14,11 @@
 - CSS: `ddev exec npx stylelint <files>`
 
 ## Testing
-- Custom modules: PHPUnit (unit, kernel, or functional as appropriate).
+- Custom modules: PHPUnit. Pick the lightest test type that works: unit
+  if no Drupal services are needed, kernel for services/entities/config,
+  functional only for pages and forms.
+- Coverage (needs Xdebug or PCOV in DDEV; not yet checked on a real project):
+  `ddev exec XDEBUG_MODE=coverage vendor/bin/phpunit -c web/core --coverage-text --coverage-filter <module dir> <module dir>`
 - Themes: no automated tests; checks plus manual check steps in the handoff.
 - Browser/E2E tests only for headless or decoupled front ends.
 

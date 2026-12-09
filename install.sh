@@ -52,6 +52,7 @@ install_vim() { link "$src/vim" "$HOME/.vim"; }
 install_claude() {
   local dest="${CLAUDE_CONFIG_DIR:-$HOME/.claude}" f
   link "$src/claude/CLAUDE.md" "$dest/CLAUDE.md"
+  link "$src/claude/settings.json" "$dest/settings.json"
   for f in "$src"/claude/{agents,templates,profiles}/*.md; do
     link "$f" "$dest/$(basename "$(dirname "$f")")/$(basename "$f")"
   done
