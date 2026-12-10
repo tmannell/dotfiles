@@ -1,29 +1,48 @@
 # claude
 
-My [Claude Code](https://claude.com/claude-code) workflow: global rules, a
-reviewer agent, templates and stack profiles. Install:
-`install.sh --claude`.
+[Claude Code](https://claude.com/claude-code) workflow:
+- Global rules
+- Reviewer agent
+- Templates
+- Stack profiles
+- Voice and tone skill
+
+Install: `./install.sh --claude` from the repo root.
 
 ## The workflow
 
-The rules in `CLAUDE.md` keep Claude careful and in step with me.
+The rules in `CLAUDE.md` keep Claude careful and in step with you.
 
 **Two workflows**, chosen per project:
 
-- **Step**: I say what I want; Claude clarifies, proposes, waits for my yes,
-  does it and reports. Read-only commands can run without asking.
+- **Step**: one approved change at a time (below).
 - **Task**: Claude works through a GitHub issue in phases (below).
+
+**Read-only commands** (reading files, `git status`, `git diff`, `git log`)
+run without asking, in both workflows.
 
 **Always off limits:** committing to `main`, merging, force-pushing,
 rewriting history, deploying, touching production.
 
-**Project setup.** In a project without settings, Claude first detects the
-stack (e.g. Drupal), offers to import the matching profile, asks which
-workflow to use, and checks the profile's tools are installed. Settings go in the project's `CLAUDE.md` (all but
-`Workflow` apply to task only):
+**Project setup.** In a project without a `Workflow:` setting, Claude:
+1. Detects the stack (e.g. Drupal).
+2. Offers to import the matching profile, or to draft one from
+   `templates/profile.md`.
+3. Asks which workflow to use and, for task, goes through each setting.
+4. Checks the profile's tools are installed.
+5. Asks whether to turn on your voice and tone for this project, if
+   you've created one with `/voice`.
+
+Settings go in the project's `CLAUDE.md`, one per line. Every project
+needs `Workflow`:
 
 ```
 Workflow: step | task
+```
+
+With `Workflow: task`, also set:
+
+```
 Write tests: tdd | skip
 Merge: local | pr
 Run tests: all | changed | skip
@@ -31,44 +50,51 @@ Plan walkthrough: always | ask | skip
 Code walkthrough: always | ask | skip
 ```
 
-**Task workflow phases**
+**Step workflow** (full rules in `CLAUDE.md`)
 
-0. **Issue**: brainstorm, then draft the issue from `templates/issue.md`.
-1. **Plan**: a short plan (branch, files, a test per acceptance criterion
-   or manual steps), an optional walkthrough, then approval through the
-   plan prompt.
-2. **Build** on a `<type>/<number>-<short-name>` branch (from the base branch
-   agreed in the plan), test-first: one test at a time, seen failing, then
-   the simplest code that passes. Within scope; anything else becomes a
-   follow-up. Never edit a test to make it pass.
-3. **Check**: lint changed files, run tests, coverage on changed code
-   (`Write tests: tdd`), at most 3 fix rounds, then commit.
-4. **Review and fix**: the `reviewer` agent reports must fix / should fix /
-   nit; Claude evaluates each finding and fixes where necessary, at most 3
-   rounds.
-5. **Handoff**: a one-screen summary, an optional code walkthrough, then
-   changes from my review on the same branch.
-6. **Completion**: only after I confirm. With `Merge: local`, Claude posts
-   the summary on the issue and I merge the branch; with `pr`, Claude opens
-   a PR with the summary, links it from the issue, and I merge it.
+1. You describe the task.
+2. Claude asks questions if needed, then proposes what it will do for
+   your approval.
+3. Claude does it on a new branch and reports.
+4. You review; once you say it's done, Claude commits.
+
+**Task workflow phases** (full rules in `CLAUDE.md`)
+
+0. **Issue**: if there's no issue yet, you talk through the idea, then
+   Claude drafts one from the template.
+1. **Plan**: Claude writes a short plan from the issue (branch, files,
+   how each acceptance criterion will be checked) for your approval.
+2. **Build**: Claude makes the changes on a new branch. With
+   `Write tests: tdd`, it uses test-driven development: each test is
+   written first and seen to fail before writing the code that makes it
+   pass.
+3. **Check**: Claude runs the profile's checks and the tests, fixes what
+   fails, then commits.
+4. **Review**: the `reviewer` agent reports problems; Claude fixes the
+   ones that need fixing.
+5. **Handoff**: Claude shows a summary, offers a code walkthrough, and
+   makes any changes you ask for, then reruns the checks and review.
+6. **Completion**: once you say it's done, Claude posts the summary on
+   the issue or opens a PR. You merge.
 
 ## Files
 
 | File | Linked to | What it is |
 |---|---|---|
-| `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global rules: settings, step and task workflows |
+| `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global rules: branches, settings, project setup, step and task workflows |
 | `settings.json` | `~/.claude/settings.json` | Claude Code settings: starts in plan mode, read-only command allow-list |
 | `agents/reviewer.md` | `~/.claude/agents/` | Reviewer subagent for tests and code; reports findings, never edits |
-| `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary, stack profile |
+| `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary, stack profile, voice and tone |
 | `profiles/*.md` | `~/.claude/profiles/` | Per-stack profiles (e.g. Drupal) |
+| `skills/*/` | `~/.claude/skills/` | Skills: `/voice` creates or updates your voice and tone in `~/.claude/voice/` (personal, not in this repo); `/voice on` / `/voice off` per project |
 
-Each file is linked on its own, so other files in `~/.claude/` (your own
-agents, local settings) are left alone. If the install backs up an existing
-`CLAUDE.md`, `settings.json` or agent, merge anything you want to keep into
-the copy here, so the rules live in one place.
+Each file (and each skill folder) is linked on its own, so other files in
+`~/.claude/` (your own agents, skills, local settings) are left alone. If
+the install backs up an existing file, merge anything you want to keep
+into the copy here, so the rules live in one place.
 
 Claude Code writes its own changes (`/config`, "always allow") through the
 link into `settings.json`, so they show up in `git diff`.
 
-To use a profile in a project, add `@~/.claude/profiles/<stack>.md` to that
-project's `CLAUDE.md`.
+Project setup adds the profile import. In an existing project, add
+`@~/.claude/profiles/<stack>.md` to its `CLAUDE.md` yourself.

@@ -84,6 +84,8 @@ this before other work:
    ask, with the options. Write the settings to the project's CLAUDE.md
    after approval.
 4. Check the profile's tools are installed; ask before installing anything.
+5. Voice and tone: follow the "Voice and tone initiation" section of the
+   `/voice` skill.
 
 ## Step workflow
 Sessions start in plan mode (`settings.json`).

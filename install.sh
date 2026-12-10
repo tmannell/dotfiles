@@ -54,7 +54,13 @@ install_claude() {
   link "$src/claude/CLAUDE.md" "$dest/CLAUDE.md"
   link "$src/claude/settings.json" "$dest/settings.json"
   for f in "$src"/claude/{agents,templates,profiles}/*.md; do
+    [ -e "$f" ] || continue
     link "$f" "$dest/$(basename "$(dirname "$f")")/$(basename "$f")"
+  done
+  for f in "$src"/claude/skills/*/; do
+    [ -e "$f" ] || continue
+    f="${f%/}"
+    link "$f" "$dest/skills/$(basename "$f")"
   done
 }
 

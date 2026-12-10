@@ -6,3 +6,6 @@ vim/.netrwhist
 
 # Project Claude Code settings (not the global config in claude/)
 /CLAUDE.md
+
+# Personal voice and tone (lives in ~/.claude/voice/, never in this repo)
+claude/voice/
