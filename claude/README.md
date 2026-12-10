@@ -2,6 +2,7 @@
 
 [Claude Code](https://claude.com/claude-code) workflow:
 - Global rules
+- Coding style
 - Reviewer agent
 - Templates
 - Stack profiles
@@ -86,6 +87,7 @@ Code walkthrough: always | ask | skip
 | `agents/reviewer.md` | `~/.claude/agents/` | Reviewer subagent for tests and code; reports findings, never edits |
 | `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary, stack profile, voice and tone |
 | `profiles/*.md` | `~/.claude/profiles/` | Per-stack profiles (e.g. Drupal) |
+| `rules/*.md` | `~/.claude/rules/` | Rules Claude Code loads in every project: coding style (DRY helpers, method order, docblocks) |
 | `skills/*/` | `~/.claude/skills/` | Skills: `/voice` creates or updates your voice and tone in `~/.claude/voice/` (personal, not in this repo); `/voice on` / `/voice off` per project |
 
 Each file (and each skill folder) is linked on its own, so other files in

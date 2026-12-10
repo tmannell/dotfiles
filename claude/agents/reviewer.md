@@ -29,21 +29,8 @@ the plan, and the check results. Check, in this order:
    example: checks for situations the project can't run into, an abstraction
    or option used only once, or a new script or dependency where existing
    code would do. Give the simpler version and what it would lose.
-8. Coding style:
-   - Logic used 2+ times across classes goes in a shared helper class; logic
-     repeated within one class becomes a private method. Search the codebase,
-     not just the diff: if new code repeats existing logic, including a private
-     method elsewhere, flag it to be moved into a helper, and flag new code
-     that rewrites an existing helper instead of using it.
-   - Shared helpers live in their own file, named after the entity they serve,
-     or after what they do if they serve no single entity.
-   - Order methods top-down: the main flow first, in the order it runs (for
-     example extract, validate, save), then the helpers those methods call.
-     In an existing file that orders them differently, match the file and
-     report it as a nit, so the user can decide whether to reorder it.
-   - Every class, method and function has a full docblock to the language's
-     standard. Linters check the format; check that each one matches what the
-     code actually does.
+8. Coding style: read `~/.claude/rules/coding-style.md` and check the
+   changes against it.
 
 ## Reporting
 Report using `~/.claude/templates/reviewer-summary.md`. Be specific and brief.
@@ -62,4 +49,4 @@ Don't pad with praise or restate the diff.
 
 ### Nit
 - Minor simplicity or coding style findings.
-- An existing file whose method order differs from item 8.
+- An existing file whose method order differs from the coding style.
