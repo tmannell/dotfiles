@@ -1,7 +1,8 @@
 # Voice and tone
 How to write issues, PRs and their comments, code comments and docs, and
-commit messages. Not chat replies. Style only: templates and project
-rules decide content.
+commit messages. Not chat replies. Style only: where anything here
+conflicts with the workflow rules, templates or project rules, those
+win.
 
 ## All areas
 <!-- Rules for every area below, e.g. "sound like a pirate". -->

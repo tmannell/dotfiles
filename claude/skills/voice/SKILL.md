@@ -6,8 +6,8 @@ description: Build or update the user's voice and tone in ~/.claude/voice/voice.
 # Voice and tone
 The voice and tone file sets how Claude writes on GitHub (issues,
 comments, PR descriptions, handoff summaries), code comments and docs,
-and commit messages. Not chat replies. It sets style only; templates and
-project rules still decide content.
+and commit messages. Not chat replies. Style only: where it conflicts
+with the workflow rules, templates or project rules, those win.
 
 Personal files:
 - `~/.claude/voice/voice.md`: the rules and examples. Projects import it
