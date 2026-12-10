@@ -17,9 +17,9 @@ The rules in `CLAUDE.md` keep Claude careful and in step with me.
 **Always off limits:** committing to `main`, merging, force-pushing,
 rewriting history, deploying, touching production.
 
-**Project setup.** In a project without settings, Claude first asks which
-workflow to use, detects the stack (e.g. Drupal), and offers to import the
-matching profile. Settings go in the project's `CLAUDE.md` (all but
+**Project setup.** In a project without settings, Claude first detects the
+stack (e.g. Drupal), offers to import the matching profile, asks which
+workflow to use, and checks the profile's tools are installed. Settings go in the project's `CLAUDE.md` (all but
 `Workflow` apply to task only):
 
 ```
@@ -37,7 +37,7 @@ Code walkthrough: always | ask | skip
 1. **Plan**: a short plan (branch, files, a test per acceptance criterion
    or manual steps), an optional walkthrough, then approval through the
    plan prompt.
-2. **Build** on a `<type>/<number>-<name>` branch (from the base branch
+2. **Build** on a `<type>/<number>-<short-name>` branch (from the base branch
    agreed in the plan), test-first: one test at a time, seen failing, then
    the simplest code that passes. Within scope; anything else becomes a
    follow-up. Never edit a test to make it pass.
