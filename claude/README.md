@@ -1,7 +1,7 @@
 # claude
 
 My [Claude Code](https://claude.com/claude-code) workflow: global rules, a
-reviewer agent, an issue template and stack profiles. Install:
+reviewer agent, templates and stack profiles. Install:
 `install.sh --claude`.
 
 ## The workflow
@@ -48,9 +48,9 @@ Code walkthrough: always | ask | skip
    rounds.
 5. **Handoff**: a one-screen summary, an optional code walkthrough, then
    changes from my review on the same branch.
-6. **Completion**: only after I confirm. Claude posts a final comment on the
-   issue; with `Merge: local` I merge the branch, with `pr` Claude pushes
-   and opens a PR and I merge it.
+6. **Completion**: only after I confirm. With `Merge: local`, Claude posts
+   the summary on the issue and I merge the branch; with `pr`, Claude opens
+   a PR with the summary, links it from the issue, and I merge it.
 
 ## Files
 
@@ -59,7 +59,7 @@ Code walkthrough: always | ask | skip
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global rules: settings, step and task workflows |
 | `settings.json` | `~/.claude/settings.json` | Claude Code settings: starts in plan mode, read-only command allow-list |
 | `agents/reviewer.md` | `~/.claude/agents/` | Reviewer subagent for tests and code; reports findings, never edits |
-| `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary |
+| `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary |
 | `profiles/*.md` | `~/.claude/profiles/` | Per-stack profiles (e.g. Drupal) |
 
 Each file is linked on its own, so other files in `~/.claude/` (your own

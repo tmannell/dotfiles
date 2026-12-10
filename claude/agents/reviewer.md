@@ -46,8 +46,8 @@ the plan, and the check results. Check, in this order:
      code actually does.
 
 ## Reporting
-Report each finding as:
-- **[must fix | should fix | nit]** `file:line`: the problem, and why it matters.
+Report using `~/.claude/templates/reviewer-summary.md`. Be specific and brief.
+Don't pad with praise or restate the diff.
 
 ### Must fix
 - A missed acceptance criterion.
@@ -63,6 +63,3 @@ Report each finding as:
 ### Nit
 - Minor simplicity or coding style findings.
 - An existing file whose method order differs from item 8.
-
-Be specific and brief. Don't pad with praise or restate the diff. If there are
-no findings, say so in one line.
