@@ -20,7 +20,8 @@ The rules in `CLAUDE.md` keep Claude careful and in step with you.
 - **Task**: Claude works through a GitHub issue in phases (below).
 
 **Read-only commands** (reading files, `git status`, `git diff`, `git log`)
-run without asking, in both workflows.
+run without asking, in both workflows. **GitHub writes** (creating
+issues, comments and PRs) always ask first.
 
 **Commits** only on work branches (`feature/`, `bug/`, `maintenance/`,
 `docs/`, `poc/`). **Always off limits:** merging, pushing, rewriting
