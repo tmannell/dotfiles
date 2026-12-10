@@ -73,7 +73,8 @@ this before other work:
    pyproject.toml → python) and tell the user.
 2. If `~/.claude/profiles/<stack>.md` exists, offer to import it by adding
    `@~/.claude/profiles/<stack>.md` to the project's CLAUDE.md. If not,
-   offer to draft one with the user; once approved, write it to the
+   offer to draft one with the user using
+   `~/.claude/templates/profile.md`; once approved, write it to the
    dotfiles repo's `claude/profiles/` (the repo `~/.claude/CLAUDE.md` links
    to; if it isn't a link, ask where the repo is), link it with
    `install.sh --claude`, and add the `@` line the same way.

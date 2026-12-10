@@ -59,7 +59,7 @@ Code walkthrough: always | ask | skip
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global rules: settings, step and task workflows |
 | `settings.json` | `~/.claude/settings.json` | Claude Code settings: starts in plan mode, read-only command allow-list |
 | `agents/reviewer.md` | `~/.claude/agents/` | Reviewer subagent for tests and code; reports findings, never edits |
-| `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary |
+| `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary, stack profile |
 | `profiles/*.md` | `~/.claude/profiles/` | Per-stack profiles (e.g. Drupal) |
 
 Each file is linked on its own, so other files in `~/.claude/` (your own
