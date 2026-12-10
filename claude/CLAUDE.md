@@ -20,7 +20,8 @@ works directly on the base branch.
 Read-only commands (reading files, `git status`, `git diff`, `git log`,
 status/listing commands) may run without asking in either workflow.
 
-Never commit to `main`, merge, force-push, rewrite history, deploy, or touch
+Commit only on work branches (`feature/`, `bug/`, `maintenance/`,
+`docs/`, `poc/`). Never merge, push, rewrite history, deploy, or touch
 production.
 
 ## Project settings
@@ -38,7 +39,7 @@ Task workflow only:
   - `skip`: no automated tests; each criterion gets manual check steps.
 - `Merge`: how finished work reaches its base branch.
   - `local`: commits stay on the branch; the user merges it.
-  - `pr`: push the branch and open a PR; the user merges it.
+  - `pr`: the user pushes the branch, Claude opens a PR; the user merges it.
 - `Run tests`: which tests run before handoff.
   - `all`: the whole test suite.
   - `changed`: only the tests affected by the issue. The handoff includes
@@ -246,8 +247,9 @@ with an explicit yes:
 2. Hand over the final handoff summary (phase 5), depending on the `Merge`
    setting; the user merges the branch:
    - `local`: post it as a comment on the issue.
-   - `pr`: push the branch and open a PR into the base branch with it as
-     the description, then comment on the issue with a link to the PR.
+   - `pr`: ask the user to push the branch; once it's pushed, open a PR
+     into the base branch with it as the description, then comment on
+     the issue with a link to the PR.
 3. Return to plan mode, suggest the next open issue if any, and wait for a
    go.
 

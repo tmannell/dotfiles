@@ -62,6 +62,10 @@ install_claude() {
     f="${f%/}"
     link "$f" "$dest/skills/$(basename "$f")"
   done
+  for f in "$src"/claude/hooks/*.sh; do
+    [ -e "$f" ] || continue
+    link "$f" "$dest/hooks/$(basename "$f")"
+  done
 }
 
 parts=()

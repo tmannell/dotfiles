@@ -22,8 +22,9 @@ The rules in `CLAUDE.md` keep Claude careful and in step with you.
 **Read-only commands** (reading files, `git status`, `git diff`, `git log`)
 run without asking, in both workflows.
 
-**Always off limits:** committing to `main`, merging, force-pushing,
-rewriting history, deploying, touching production.
+**Commits** only on work branches (`feature/`, `bug/`, `maintenance/`,
+`docs/`, `poc/`). **Always off limits:** merging, pushing, rewriting
+history, deploying, touching production.
 
 **Project setup.** In a project without a `Workflow:` setting, Claude:
 1. Detects the stack (e.g. Drupal).
@@ -76,18 +77,19 @@ Code walkthrough: always | ask | skip
 5. **Handoff**: Claude shows a summary, offers a code walkthrough, and
    makes any changes you ask for, then reruns the checks and review.
 6. **Completion**: once you say it's done, Claude posts the summary on
-   the issue or opens a PR. You merge.
+   the issue, or opens a PR once you've pushed. You merge.
 
 ## Files
 
 | File | Linked to | What it is |
 |---|---|---|
 | `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global rules: branches, settings, project setup, step and task workflows |
-| `settings.json` | `~/.claude/settings.json` | Claude Code settings: starts in plan mode, read-only command allow-list |
+| `settings.json` | `~/.claude/settings.json` | Claude Code settings: starts in plan mode, read-only command allow-list, git guard hook |
 | `agents/reviewer.md` | `~/.claude/agents/` | Reviewer subagent for tests and code; reports findings, never edits |
 | `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary, stack profile, voice and tone |
 | `profiles/*.md` | `~/.claude/profiles/` | Per-stack profiles (e.g. Drupal) |
 | `rules/*.md` | `~/.claude/rules/` | Rules Claude Code loads in every project: coding style (DRY helpers, method order, docblocks) |
+| `hooks/*.sh` | `~/.claude/hooks/` | Hooks: `guard-git.sh` blocks every `git push`, and commits outside `feature/`, `bug/`, `maintenance/`, `docs/` and `poc/` branches |
 | `skills/*/` | `~/.claude/skills/` | Skills: `/voice` creates or updates your voice and tone in `~/.claude/voice/` (personal, not in this repo); `/voice on` / `/voice off` per project |
 
 Each file (and each skill folder) is linked on its own, so other files in
