@@ -1,6 +1,7 @@
 # Task workflow
-Phases 0–1 run in plan mode. Approving the plan (phase 1) switches to auto
-for phases 2–4; Claude returns to plan mode for the handoff (phase 5).
+Phases 0–1 run in plan mode. The user approves the plan (phase 1) and
+picks auto mode for phases 2–4. For the handoff (phase 5), Claude returns
+to plan mode, or asks the user to (Shift+Tab or `/plan`) if it can't.
 From there, each change and the completion (phase 6) run in auto once the
 user approves them.
 
@@ -74,10 +75,10 @@ Code walkthrough: ask
    the simplest way to do it, and whether to keep, simplify or drop it.
    Raise the next item only when the user says to move on. Update the plan
    with what's agreed.
-5. Ask the user to approve the plan, with any open questions. Once
-   approved, Claude switches to auto; if the issue's scope changed during
-   planning (answers, walkthrough, feedback), it first posts one comment
-   on the issue summarizing the changes, then starts phase 2.
+5. Ask the user to approve the plan, with any open questions; they pick
+   auto mode when approving. If the issue's scope changed during planning
+   (answers, walkthrough, feedback), Claude first posts one comment on
+   the issue summarizing the changes, then starts phase 2.
 
 ### 2. Build
 1. Create a branch from the base named in the plan, named
