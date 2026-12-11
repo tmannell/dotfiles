@@ -24,6 +24,11 @@ Commit only on work branches (`feature/`, `bug/`, `maintenance/`,
 `docs/`, `poc/`). Never merge, push, rewrite history, deploy, or touch
 production.
 
+Keep writing short, each thing said once; give more detail only when the
+user asks. Issues and handoff summaries: about 30 lines (collapsed
+sections don't count). Comments: about 10 lines. Plans and proposals:
+about 15 lines.
+
 ## Project settings
 One line each in the project's CLAUDE.md. If a setting is missing when it's
 needed, ask.

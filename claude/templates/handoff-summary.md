@@ -1,34 +1,26 @@
+<!-- A finding goes in one section only. -->
 ## Summary
-<one or two sentences: what the issue's work does and why>
-
-## Acceptance criteria
-- <criterion>: `<test name>` failed before, passes now
-- <criterion>: manual: <step>
+<one or two sentences: what changed and why>
 
 ## Checks
-<tool>: <result>, ...; tests: <n> pass (all | changed) or skipped; full suite: `<command>`
-<!-- Full suite only with `Run tests: changed` or `skip`. Details of warnings go under Known issues. -->
+<one line: acceptance criteria met (tests | manual); <tool>: <result>, ...; full suite: `<command>`>
+- <tool> `file:line`: <warning left, and why>
+<!-- Full suite only with `Run tests: changed` or `skip`. Then one line
+     each for any warning left, any acceptance criterion not met, any
+     existing test updated for a criterion and, with `Write tests: tdd`,
+     any line left without a test and why. -->
 
 <!-- Sections below only when they have content. One line per item. -->
-## Other changes
-- <supporting work no criterion covers, e.g. a new helper>
-## Additional tests
-<!-- Write tests: tdd only -->
-- `<test name>`: added for <code it covers> | changed for <criterion>
-## Test coverage gaps
-<!-- Write tests: tdd only -->
-- `file:line`: <why no test>
-## Known issues
-- **[must fix | should fix | nit]** `file:line`: <the issue> (<reviewer | tool name>)
-## Disagreements with the reviewer
-- `file:line`: <the finding> — <why it's not a problem>
-## Scope changes
-- <what differs from the issue> — <why>
-## Follow-ups
-- `file:line`: <the problem>
+## Changed from the issue
+- <what was built> instead of <what the issue said> — <why, in a few words>
+## To do by hand
+- <e.g. content to redo on production>
 
-<details><summary>Reviewer report</summary>
+<details><summary>Reviewer findings (<n> rounds)</summary>
 
-<each round under "Round <n>", in the reviewer-summary.md format>
+<!-- All rounds merged. Each finding once, most severe first. -->
+- **[must fix | should fix | nit]** `file:line`: <the problem> — <fixed | left: why | disagreed: why | follow-up>
 
 </details>
+
+Follow-ups: #<number>

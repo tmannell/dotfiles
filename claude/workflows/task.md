@@ -57,8 +57,8 @@ Code walkthrough: ask
 
 ### 1. Plan
 1. Read the issue, its comments and the current code. If the issue is
-   missing a Goal, Scope, Out of scope or Acceptance criteria (or Steps to
-   reproduce, for a bug), ask the user about it.
+   missing a Goal or Acceptance criteria (or Steps to reproduce, for a
+   bug), ask the user about it.
 2. Write a short plan:
    - the branch: `<type>/<number>-<short-name>`, and its base branch
    - the files to change, the approach, and any risks
@@ -77,8 +77,9 @@ Code walkthrough: ask
    with what's agreed.
 5. Ask the user to approve the plan, with any open questions; they pick
    auto mode when approving. If the issue's scope changed during planning
-   (answers, walkthrough, feedback), Claude first posts one comment on
-   the issue summarizing the changes, then starts phase 2.
+   (answers, walkthrough, feedback), Claude first edits the issue body to
+   match, and posts a short comment with one line per change. Then it
+   starts phase 2.
 
 ### 2. Build
 1. Create a branch from the base named in the plan, named
@@ -94,8 +95,7 @@ Code walkthrough: ask
    or constants.
 3. With `Write tests: tdd`: if you need code that none of the plan's tests
    cover (a helper, an extra check), give it its own test using the same
-   method as step 2. List these extra tests in the handoff, since they
-   weren't in the plan.
+   method as step 2.
 4. Existing tests:
    - Tests the plan says the issue changes: update each to expect the new
      behaviour, run it and see it fail, then change the code so it passes
@@ -103,7 +103,7 @@ Code walkthrough: ask
    - Any other test that fails: never edit or delete it just to make it
      pass.
      - If an acceptance criterion clearly changes that behaviour: update
-       the test to match, and list it in the handoff with the criterion.
+       the test to match, and mention it in the handoff's Checks.
      - Otherwise, treat it as broken by the new code: fix the code.
      - If it's unclear, or the test would need deleting: ask.
 5. Write the smallest change that meets the acceptance criteria, following
@@ -126,7 +126,7 @@ Code walkthrough: ask
    added here comes after the code, so check it: break the line it covers,
    see the test fail, then restore the line.
 4. Errors must be fixed. Fix warnings and notices the issue's changes
-   caused; list any left under Known issues in the handoff.
+   caused; list any left under Checks in the handoff.
 5. Auto-fixers only on files created or changed by the issue.
 6. At most 3 fix rounds, then stop and report.
 7. Pre-existing problems are follow-ups.
@@ -148,14 +148,13 @@ Code walkthrough: ask
    handoff.
 5. Out-of-scope findings are follow-ups.
 6. Simplicity findings: don't fix them yet. Bring them to the code
-   walkthrough if there is one; any not fixed go under Known issues in
-   the handoff.
+   walkthrough if there is one; any not fixed are marked left in the
+   handoff's reviewer findings.
 7. If anything was fixed, commit it, with a message ending `(#<number>)`.
 
 ### 5. Handoff
 1. Write the summary using `~/.claude/templates/handoff-summary.md` (one
-   line per item, about one screen), show it to the user, then return to
-   plan mode.
+   line per item), show it to the user, then return to plan mode.
 2. Code walkthrough, depending on the `Code walkthrough` setting: list the
    changed files, one line on each, flagging anything too complicated
    (including the reviewer's simplicity findings). The user chooses which
@@ -163,7 +162,7 @@ Code walkthrough: ask
 3. Changes from the walkthrough or the user's review go on the same branch;
    rerun phases 3 and 4 after them, commit, and update the summary. If a
    change grows the scope, explain and ask before making it; approved scope
-   changes go under Scope changes in the summary.
+   changes go under Changed from the issue in the summary.
 4. Follow-ups: fold small related fixes into the issue when the user
    agrees, handled as in step 3. Collect the rest for phase 6.
 
