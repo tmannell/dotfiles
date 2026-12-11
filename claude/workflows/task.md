@@ -76,14 +76,15 @@ Code walkthrough: ask
    Raise the next item only when the user says to move on. Update the plan
    with what's agreed.
 5. Ask the user to approve the plan, with any open questions; they pick
-   auto mode when approving. If the issue's scope changed during planning
-   (answers, walkthrough, feedback), Claude first edits the issue body to
+   auto mode when approving. If planning changed the issue's scope
+   (through the user's answers, the walkthrough or other feedback), Claude
+   first edits the issue body to
    match, and posts a short comment with one line per change. Then it
    starts phase 2.
 
 ### 2. Build
-1. Create a branch from the base named in the plan, named
-   `<type>/<number>-<short-name>`: the type from the plan, the number from
+1. Create the branch named in the plan (`<type>/<number>-<short-name>`)
+   from the plan's base branch: the type from the plan, the number from
    the issue, and a short name from the issue title. If there are
    uncommitted changes, stop and ask first.
 2. With `Write tests: tdd`: work through the plan's tests one at a time. For
@@ -138,8 +139,8 @@ Code walkthrough: ask
 
 ### 4. Review and fix
 1. Run `~/.claude/agents/reviewer.md` with the issue, plan, project rules,
-   diff and check results, and wait for its report. It only reports: must
-   fix, should fix, or nit.
+   diff and check results, and wait for its report. It reports findings
+   without editing anything, each labelled must fix, should fix or nit.
 2. Evaluate each finding against the code before acting on it. If you
    disagree, don't fix it; put it in the handoff with your reasoning.
 3. Must fix: fix it, rerun phase 3, and review again; at most 3 rounds.
@@ -148,7 +149,7 @@ Code walkthrough: ask
    handoff.
 5. Out-of-scope findings are follow-ups.
 6. Simplicity findings: don't fix them yet. Bring them to the code
-   walkthrough if there is one; any not fixed are marked left in the
+   walkthrough if there is one; any left are marked as not fixed in the
    handoff's reviewer findings.
 7. If anything was fixed, commit it, with a message ending `(#<number>)`.
 
@@ -167,15 +168,20 @@ Code walkthrough: ask
    agrees, handled as in step 3. Collect the rest for phase 6.
 
 ### 6. Completion
-Only after Claude asks "Are we done with this issue?" and the user answers
-with an explicit yes:
+- When the work looks finished, Claude asks "Are we done with this
+  issue?"
+- The issue is done only when the user clearly says so, asked or not.
+  "I think so", a yes with a question, or a request for another change
+  doesn't count.
+
+Once it's done:
 1. With the user's approval, open one issue for the remaining follow-ups
    (e.g. "Follow-ups from #12"), unless there are none.
-2. Hand over the final handoff summary (phase 5), depending on the `Merge`
-   setting; the user merges the branch:
+2. Share the final handoff summary from phase 5. The user merges the
+   branch. How it's shared depends on the `Merge` setting:
    - `local`: post it as a comment on the issue.
    - `pr`: ask the user to push the branch; once it's pushed, open a PR
      into the base branch with it as the description, then comment on
      the issue with a link to the PR.
-3. Return to plan mode, suggest the next open issue if any, and wait for a
-   go.
+3. Return to plan mode, suggest the next open issue if any, and wait for
+   the user's approval.
