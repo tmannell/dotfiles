@@ -70,12 +70,13 @@ Code walkthrough: ask
        (config-only, theming, generated code) get manual check steps
        instead.
      - With `Write tests: skip`: manual check steps for every criterion.
-3. Show the plan, then follow the `Plan walkthrough` setting.
-4. A walkthrough goes over the plan one item at a time: what it does, why,
-   the simplest way to do it, and whether to keep, simplify or drop it.
-   Raise the next item only when the user says to move on. Update the plan
-   with what's agreed.
-5. Ask the user to approve the plan, with any open questions; they pick
+3. Show the plan, then the plan walkthrough, depending on the
+   `Plan walkthrough` setting:
+   - Claude goes over the plan one item at a time: what it does, why, the
+     simplest way to do it, and whether to keep, simplify or drop it.
+   - The next item comes only when the user says to move on.
+   - Claude updates the plan with what's agreed.
+4. Ask the user to approve the plan, with any open questions; they pick
    auto mode when approving. If planning changed the issue's scope
    (through the user's answers, the walkthrough or other feedback), Claude
    first edits the issue body to
@@ -156,10 +157,13 @@ Code walkthrough: ask
 ### 5. Handoff
 1. Write the summary using `~/.claude/templates/handoff-summary.md` (one
    line per item), show it to the user, then return to plan mode.
-2. Code walkthrough, depending on the `Code walkthrough` setting: list the
-   changed files, one line on each, flagging anything too complicated
-   (including the reviewer's simplicity findings). The user chooses which
-   to open, one at a time.
+2. Code walkthrough, depending on the `Code walkthrough` setting:
+   - Claude lists the changed files, one line each, and flags anything too
+     complicated (including the reviewer's simplicity findings).
+   - The user picks a file. Claude explains each change in it, one at a
+     time: what the code does and why, then whether it could be simpler
+     (keep, simplify or drop).
+   - The next change or file comes only when the user says to move on.
 3. Changes from the walkthrough or the user's review go on the same branch;
    rerun phases 3 and 4 after them, commit, and update the summary. If a
    change grows the scope, explain and ask before making it; approved scope
