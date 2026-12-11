@@ -31,16 +31,19 @@ history, deploying, touching production.
 1. Detects the stack (e.g. Drupal).
 2. Offers to import the matching profile, or to draft one from
    `templates/profile.md`.
-3. Asks which workflow to use and, for task, goes through each setting.
+3. Asks which workflow to use and goes through its settings, then adds
+   the workflow, its import and the settings to the project's
+   `CLAUDE.md`.
 4. Checks the profile's tools are installed.
 5. Asks whether to turn on your voice and tone for this project, if
    you've created one with `/voice`.
 
 Settings go in the project's `CLAUDE.md`, one per line. Every project
-needs `Workflow`:
+needs `Workflow` and its workflow's import:
 
 ```
 Workflow: step | task
+@~/.claude/workflows/<step|task>.md
 ```
 
 With `Workflow: task`, also set:
@@ -53,7 +56,7 @@ Plan walkthrough: always | ask | skip
 Code walkthrough: always | ask | skip
 ```
 
-**Step workflow** (full rules in `CLAUDE.md`)
+**Step workflow** (full rules in `workflows/step.md`)
 
 1. You describe the task.
 2. Claude asks questions if needed, then proposes what it will do for
@@ -61,7 +64,7 @@ Code walkthrough: always | ask | skip
 3. Claude does it on a new branch and reports.
 4. You review; once you say it's done, Claude commits.
 
-**Task workflow phases** (full rules in `CLAUDE.md`)
+**Task workflow phases** (full rules in `workflows/task.md`)
 
 0. **Issue**: if there's no issue yet, you talk through the idea, then
    Claude drafts one from the template.
@@ -84,11 +87,12 @@ Code walkthrough: always | ask | skip
 
 | File | Linked to | What it is |
 |---|---|---|
-| `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global rules: branches, settings, project setup, step and task workflows |
+| `CLAUDE.md` | `~/.claude/CLAUDE.md` | Global rules: branches, settings, project setup, rejection |
 | `settings.json` | `~/.claude/settings.json` | Claude Code settings: starts in plan mode, read-only command allow-list, git guard hook |
 | `agents/reviewer.md` | `~/.claude/agents/` | Reviewer subagent for tests and code; reports findings, never edits |
 | `templates/*.md` | `~/.claude/templates/` | Templates: GitHub issue, handoff summary, reviewer summary, stack profile, voice and tone |
 | `profiles/*.md` | `~/.claude/profiles/` | Per-stack profiles (e.g. Drupal) |
+| `workflows/*.md` | `~/.claude/workflows/` | Step and task workflows; each project imports the one it uses |
 | `rules/*.md` | `~/.claude/rules/` | Rules Claude Code loads in every project: coding style (DRY helpers, method order, docblocks) |
 | `hooks/*.sh` | `~/.claude/hooks/` | Hooks: `guard-git.sh` blocks every `git push`, and commits outside `feature/`, `bug/`, `maintenance/`, `docs/` and `poc/` branches |
 | `skills/*/` | `~/.claude/skills/` | Skills: `/voice` creates or updates your voice and tone in `~/.claude/voice/` (personal, not in this repo); `/voice on` / `/voice off` per project |
