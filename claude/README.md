@@ -20,8 +20,9 @@ The rules in `CLAUDE.md` keep Claude careful and in step with you.
 - **Task**: Claude works through a GitHub issue in phases (below).
 
 **Read-only commands** (reading files, `git status`, `git diff`, `git log`)
-run without asking, in both workflows. **GitHub writes** (creating
-issues, comments and PRs) always ask first.
+run without asking, in both workflows. **GitHub writes** (creating,
+editing or closing issues and PRs, comments, reviews, `gh api`) always
+ask first.
 
 **Commits** only on work branches (`feature/`, `bug/`, `maintenance/`,
 `docs/`, `poc/`). **Always off limits:** merging, pushing, rewriting
@@ -94,7 +95,7 @@ Code walkthrough: always | ask | skip
 | `profiles/*.md` | `~/.claude/profiles/` | Per-stack profiles (e.g. Drupal) |
 | `workflows/*.md` | `~/.claude/workflows/` | Step and task workflows; each project imports the one it uses |
 | `rules/*.md` | `~/.claude/rules/` | Rules Claude Code loads in every project: coding style (DRY helpers, method order, docblocks) |
-| `hooks/*.sh` | `~/.claude/hooks/` | Hooks: `guard-git.sh` blocks every `git push`, and commits outside `feature/`, `bug/`, `maintenance/`, `docs/` and `poc/` branches |
+| `hooks/*.sh` | `~/.claude/hooks/` | Hooks: `guard-git.sh` blocks every `git push`, a branch switch and commit in one command, and commits outside `feature/`, `bug/`, `maintenance/`, `docs/` and `poc/` branches |
 | `skills/*/` | `~/.claude/skills/` | Skills: `/voice` creates or updates your voice and tone in `~/.claude/voice/` (personal, not in this repo); `/voice on` / `/voice off` per project |
 
 Each file (and each skill folder) is linked on its own, so other files in

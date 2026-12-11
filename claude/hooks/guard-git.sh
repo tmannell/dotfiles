@@ -17,6 +17,14 @@ block() {
 }
 
 git_re='(^|[[:space:]])git(([[:space:]]+-C[[:space:]]+([^[:space:]]+))|([[:space:]]+-c[[:space:]]+[^[:space:]]+))*[[:space:]]+(commit|push)([[:space:]]|$)'
+switch_re='(^|[[:space:]])git([[:space:]]+-[Cc][[:space:]]+[^[:space:]]+)*[[:space:]]+(checkout|switch)([[:space:]]|$)'
+commit_re='(^|[[:space:]])git([[:space:]]+-[Cc][[:space:]]+[^[:space:]]+)*[[:space:]]+commit([[:space:]]|$)'
+
+# The branch is checked before the command runs, so a switch and a commit
+# in one command can't be checked. Make Claude run them separately.
+if [[ $cmd =~ $switch_re ]] && [[ $cmd =~ $commit_re ]]; then
+  block "branch switch and commit in one command. Run them separately so the branch can be checked."
+fi
 
 # Check each command in a chain (&&, ||, ;, |, newlines) on its own.
 while IFS= read -r part; do
