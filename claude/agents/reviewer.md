@@ -49,4 +49,4 @@ Don't pad with praise or restate the diff.
 
 ### Nit
 - Minor simplicity or coding style findings.
-- An existing file whose method order differs from the coding style.
+- An existing file whose function order differs from the coding style.
