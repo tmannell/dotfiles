@@ -1,6 +1,6 @@
 ---
-name: voice
-description: Build or update the user's voice and tone in ~/.claude/voice/voice.md, for GitHub writing, code comments and docs, and commit messages. Use only when the user runs /voice, or at project initiation.
+name: writing-voice
+description: Build or update the user's voice and tone in ~/.claude/voice/voice.md, for GitHub writing, code comments and docs, and commit messages. Use only when the user runs /writing-voice (or /wv), or at project initiation.
 ---
 
 # Voice and tone
@@ -17,13 +17,13 @@ Personal files:
 
 ## Voice and tone initiation
 If `voice.md` exists, ask whether to turn on voice and tone for this
-project; if yes, `/voice on`. If it doesn't exist, tell the user: "No
-voice and tone set up yet; run `/voice` to create one."
+project; if yes, `/writing-voice on`. If it doesn't exist, tell the user: "No
+voice and tone set up yet; run `/writing-voice` to create one."
 
 ## On and off
-- `/voice on`: add `@~/.claude/voice/voice.md` to the current project's
+- `/writing-voice on`: add `@~/.claude/voice/voice.md` to the current project's
   CLAUDE.md.
-- `/voice off`: remove it. The rules in `voice.md` stay.
+- `/writing-voice off`: remove it. The rules in `voice.md` stay.
 
 ## Create or update
 If `voice.md` doesn't exist, create it; otherwise update it. Keep it
@@ -39,8 +39,8 @@ short: it loads in every session of a project that imports it.
    rules and one short example per area. Rules the user gives directly
    (e.g. "sound like a pirate") go under All areas. Show the draft;
    write it only once the user approves.
-4. Tell the user `/voice on` and `/voice off` turn it on and off for a
-   project.
+4. Tell the user `/writing-voice on` and `/writing-voice off` turn it on
+   and off for a project.
 
 ### Update
 1. Read `voice.md` and `examples/`. Show the current rules and ask what

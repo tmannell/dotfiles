@@ -70,7 +70,7 @@ this before other work:
    ```
 4. Check the profile's tools are installed; ask before installing anything.
 5. Voice and tone: follow the "Voice and tone initiation" section of the
-   `/voice` skill.
+   `/writing-voice` skill.
 
 ## Rejection
 When the user reviews the result (step workflow step 5, task workflow

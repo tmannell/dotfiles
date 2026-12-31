@@ -37,7 +37,7 @@ history, deploying, touching production.
    `CLAUDE.md`.
 4. Checks the profile's tools are installed.
 5. Asks whether to turn on your voice and tone for this project, if
-   you've created one with `/voice`.
+   you've created one with `/writing-voice`.
 
 Settings go in the project's `CLAUDE.md`, one per line. Every project
 needs `Workflow` and its workflow's import:
@@ -96,7 +96,7 @@ Code walkthrough: always | ask | skip
 | `workflows/*.md` | `~/.claude/workflows/` | Step and task workflows; each project imports the one it uses |
 | `rules/*.md` | `~/.claude/rules/` | Rules Claude Code loads in every project: coding style (DRY helpers, method order, docblocks) |
 | `hooks/*.sh` | `~/.claude/hooks/` | Hooks: `guard-git.sh` blocks every `git push`, a branch switch and commit in one command, and commits outside `feature/`, `bug/`, `maintenance/`, `docs/` and `poc/` branches |
-| `skills/*/` | `~/.claude/skills/` | Skills: `/voice` creates or updates your voice and tone in `~/.claude/voice/` (personal, not in this repo); `/voice on` / `/voice off` per project |
+| `skills/*/` | `~/.claude/skills/` | Skills: `/writing-voice` (or `/wv` for short) creates or updates your voice and tone in `~/.claude/voice/` (personal, not in this repo); `/writing-voice on` / `/writing-voice off` per project |
 
 Each file (and each skill folder) is linked on its own, so other files in
 `~/.claude/` (your own agents, skills, local settings) are left alone. If
